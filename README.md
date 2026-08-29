@@ -1,4 +1,4 @@
-# Equities Lakehouse — PySpark ETL on Databricks
+# Equities Lakehouse - PySpark ETL on Databricks
 
 A medallion (bronze → silver → gold) data pipeline over US equities market data, built in PySpark on
 Databricks. It ingests raw daily price/volume history, cleans and conforms it, and produces
