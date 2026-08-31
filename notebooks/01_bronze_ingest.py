@@ -1,6 +1,6 @@
 # Databricks notebook source
 # MAGIC %md
-# MAGIC # 01 · Bronze — ingest raw US equities OHLCV
+# MAGIC # 01 · Bronze:ingest raw US equities OHLCV
 # MAGIC Pulls daily price/volume history for a ticker universe via yfinance and lands it as a raw Delta
 # MAGIC **table** (Unity Catalog), partitioned by year. This is the "extract + land raw" stage.
 
@@ -21,7 +21,7 @@ BRONZE = f"{SCHEMA}.bronze_prices"
 spark.sql(f"CREATE SCHEMA IF NOT EXISTS {SCHEMA}")
 
 START, END = "2015-01-01", "2025-01-01"
-# ~50 large-caps to start. Add more tickers for more scale; the pipeline is unchanged.
+# about 50 large-caps to start. Add more tickers for more scale; the pipeline is unchanged.
 TICKERS = [
     "AAPL", "MSFT", "AMZN", "GOOGL", "GOOG", "META", "NVDA", "TSLA", "BRK-B", "JPM",
     "V", "JNJ", "WMT", "PG", "MA", "HD", "XOM", "CVX", "ABBV", "PFE",

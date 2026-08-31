@@ -1,6 +1,6 @@
 # Databricks notebook source
 # MAGIC %md
-# MAGIC # 02 · Silver — conform & clean
+# MAGIC # 02 · Silver:conform & clean
 # MAGIC Reads the bronze table, de-duplicates, drops bad rows, types the columns, adds a derived field.
 # MAGIC Output: one trustworthy row per (ticker, date).
 

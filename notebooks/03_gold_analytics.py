@@ -1,6 +1,6 @@
 # Databricks notebook source
 # MAGIC %md
-# MAGIC # 03 · Gold — analytics, Spark SQL, and performance tuning
+# MAGIC # 03 · Gold:analytics, Spark SQL, and performance tuning
 # MAGIC Reads the silver table, computes returns / moving averages / volatility with window functions,
 # MAGIC writes a gold table, queries it with Spark SQL, and optimizes it.
 
@@ -37,7 +37,7 @@ gold = (
 print(f"gold written -> {GOLD}")
 
 # COMMAND ----------
-# MAGIC %md ### Spark SQL — the 15 most volatile names on the latest date
+# MAGIC %md ### Spark SQL:the 15 most volatile names on the latest date
 
 # COMMAND ----------
 # MAGIC %sql
@@ -51,7 +51,7 @@ print(f"gold written -> {GOLD}")
 # MAGIC LIMIT 15;
 
 # COMMAND ----------
-# MAGIC %md ### Performance tuning — compact files and cluster the gold table by ticker
+# MAGIC %md ### Performance tuning:compact files and cluster the gold table by ticker
 # MAGIC (Clustering by the most-filtered column lets ticker queries skip irrelevant files.)
 
 # COMMAND ----------
@@ -64,7 +64,7 @@ except Exception as e:
     spark.sql(f"OPTIMIZE {GOLD}")
 
 # COMMAND ----------
-# MAGIC %md ### Broadcast join example — attach a small sector lookup to the large gold table
+# MAGIC %md ### Broadcast join example:attach a small sector lookup to the large gold table
 
 # COMMAND ----------
 from pyspark.sql import functions as F
