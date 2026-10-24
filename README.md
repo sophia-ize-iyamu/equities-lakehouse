@@ -5,12 +5,7 @@
 ![Delta Lake](https://img.shields.io/badge/Delta%20Lake-00ADD4?logo=delta&logoColor=white)
 ![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
 
-A medallion (bronze, silver, gold) data pipeline over US equities market data, built in PySpark on
-Databricks. It ingests raw daily price and volume history, cleans and conforms it, and produces
-analytics-ready tables with returns, moving averages, and realized volatility, tuned for scale.
-
-Built as honest, hands-on evidence of the data-engineering stack these roles ask for. Nothing goes
-on a resume until it actually runs.
+A medallion (bronze, silver, gold) data pipeline in PySpark on Databricks, for US equities market data. In the bronze notebook, 10 years of daily prices and volumes for 50 large-cap stocks are pulled with yfinance. Silver cleans and conforms them, and gold adds returns, moving averages and realized volatility for querying with Spark SQL.
 
 ## Pipeline
 
@@ -22,41 +17,33 @@ flowchart LR
     G --> SQL["Spark SQL<br/>analytics layer"]
 ```
 
-## What it demonstrates
+## Skills
 
-| Skill | Where it shows up |
-|-------|-------------------|
-| **Databricks** | The whole pipeline runs on Databricks (Free Edition is enough) |
-| **PySpark** | Every transform is PySpark (DataFrame API and window functions) |
-| **Data pipelines (ETL/ELT)** | Bronze (ingest), Silver (conform), Gold (serve) |
-| **SQL** | The gold layer is registered and queried with Spark SQL |
-| **Processing at scale** | Hundreds of thousands to millions of rows, multi-year, multi-ticker |
-| **Performance optimization** | Partitioning, caching, `OPTIMIZE` and Z-order, broadcast joins |
-| **Azure Data Factory, ADLS, Synapse** | Phase 2 below: orchestrate and store on Azure |
-| **CI/CD, DevOps** | Phase 2 below: GitHub Actions to lint, test, and deploy notebooks |
+| Skill | In this project |
+|-------|-----------------|
+| **Databricks** | 3 notebooks written for Databricks; Free Edition is enough |
+| **PySpark** | Every transform uses the DataFrame API and window functions |
+| **Data pipelines (ETL/ELT)** | Bronze (ingest), silver (conform), gold (serve) |
+| **SQL** | The gold table is registered and queried with Spark SQL |
+| **Data volume** | 50 tickers over 10 years (2015 to 2024), about 125,000 daily rows. More tickers need no code changes |
+| **Performance** | Year partitions, Delta `OPTIMIZE` with Z-order on ticker, and a broadcast join |
 
 ## Architecture (medallion)
 
 - **Bronze:** raw OHLCV exactly as ingested, append-only, partitioned by year.
-- **Silver:** typed, de-duplicated, and null-handled, with one clean row per ticker and date.
-- **Gold:** analytics tables (daily returns, 20, 50, and 200-day moving averages, and 20-day
-  annualized volatility), plus a Spark SQL layer for querying.
+- **Silver:** typed, de-duplicated and null-handled, with one clean row per ticker and date.
+- **Gold:** daily returns, 20, 50 and 200-day moving averages, and 20-day annualized volatility, plus a Spark SQL layer for querying.
 
 ## Setup (free, about 15 minutes)
 
-1. Create a free **Databricks** account at https://www.databricks.com/try-databricks. Choose the
-   "Free forever / Personal" path (for students and personal projects), not "Work" (a time-limited
-   enterprise trial). No card, no expiry. This is the tier formerly called Community Edition.
+1. Create a free **Databricks** account at https://www.databricks.com/try-databricks. Choose the "Free forever / Personal" path for students and personal projects, not "Work", which is a time-limited enterprise trial. It needs no card and doesn't expire. This tier was formerly called Community Edition.
 2. Start the default cluster.
-3. In the workspace, import each file under `notebooks/` (Workspace, then Import, then File). They
-   are saved in Databricks notebook-source format, so they import as runnable notebooks.
-4. Run them in order: `01_bronze_ingest`, `02_silver_transform`, `03_gold_analytics`.
-5. Note the row counts and any runtime numbers the notebooks print.
+3. In the workspace, import each file under `notebooks/` (Workspace, then Import, then File). They're saved in Databricks notebook-source format, so they import as runnable notebooks.
+4. Run them in order: `01_bronze_ingest`, `02_silver_transform`, `03_gold_analytics`. Each one prints its row counts.
 
-## Phase 2 (the Azure additions, after Phase 1 runs)
+## Next steps
 
-- Move storage to **ADLS Gen2**, and read and write from Databricks against it.
-- Orchestrate the three stages with an **Azure Data Factory** pipeline (Azure free tier or the $200 credit).
-- Optionally serve the gold layer through **Synapse** serverless SQL.
-- **CI/CD:** a GitHub Actions workflow that lints, runs a small PySpark unit test, and deploys the
-  notebooks via the Databricks CLI.
+- Move storage to **ADLS Gen2**, read and written from Databricks.
+- Orchestrate the 3 stages with an **Azure Data Factory** pipeline.
+- Serve the gold table through **Synapse** serverless SQL.
+- Add CI/CD in **GitHub Actions**: linting, a small PySpark unit test, and notebook deployment with the Databricks CLI.
